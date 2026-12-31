@@ -1,373 +1,293 @@
 import Link from "next/link"
-import Image from "next/image"
 import {
-  ArrowRight,
-  Bot,
-  ChevronRight,
-  CircuitBoard,
+  ArrowUpRight,
+  Building2,
+  Code2,
   Cpu,
-  MessageSquareMore,
-  PlugZap,
-  ScanSearch,
-  ShoppingCart,
-  Layers3,
-  CalendarRange,
-  ShoppingBag,
-  Sparkles,
+  Mail,
+  PackageCheck,
+  ShieldCheck,
+  TerminalSquare,
 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { StorePortfolioSlider } from "@/components/store-slider"
+import { COMPANY_INFO, LAB_PROJECTS, STORE_BRANDS } from "@/lib/portfolio"
 
-const focusAreas = [
-  {
-    title: "E-commerce systems",
-    description:
-      "Tools and infrastructure for online stores, sales operations, customer flows, and post-purchase efficiency.",
-    icon: ShoppingBag,
-  },
-  {
-    title: "SaaS products",
-    description:
-      "Scalable products built around recurring value, lean operations, and measurable business outcomes.",
-    icon: Layers3,
-  },
-  {
-    title: "AI-powered workflows",
-    description:
-      "Automation, assistants, and decision-support tools that reduce manual work across business teams.",
-    icon: Bot,
-  },
-  {
-    title: "Hardware-connected solutions",
-    description:
-      "Software layers for devices, operational systems, and connected business environments where digital meets physical.",
-    icon: Cpu,
-  },
-]
-
-const productCapabilities = [
-  {
-    title: "Commerce operations",
-    description:
-      "Storefront support, order-side workflows, and internal systems that make e-commerce teams faster and more consistent.",
-    icon: ShoppingCart,
-  },
-  {
-    title: "Customer communication",
-    description:
-      "Shared inboxes, response flows, and support tooling for businesses that need structured client communication.",
-    icon: MessageSquareMore,
-  },
-  {
-    title: "Scheduling and service flow",
-    description:
-      "Appointment logic, booking experiences, and operational layers for teams that coordinate time-sensitive work.",
-    icon: CalendarRange,
-  },
-  {
-    title: "Integrations and automation",
-    description:
-      "Shopify-related apps, AI automations, and connected workflows that reduce repetitive manual steps.",
-    icon: PlugZap,
-  },
-  {
-    title: "Custom business software",
-    description:
-      "Purpose-built tools for bottlenecks that off-the-shelf products do not solve well enough.",
-    icon: CircuitBoard,
-  },
-  {
-    title: "Insight and process visibility",
-    description:
-      "Reporting, process tracking, and operational oversight for growing teams that need cleaner decision loops.",
-    icon: ScanSearch,
-  },
-]
-
-const operatingPrinciples = [
-  {
-    title: "Built around real operations",
-    description:
-      "We focus on software that fits how businesses actually sell, support, fulfill, and coordinate work.",
-  },
-  {
-    title: "Fast to integrate",
-    description:
-      "Products are designed to connect with existing tools, storefronts, and business workflows with less friction.",
-  },
-  {
-    title: "Structured for growth",
-    description:
-      "We aim for clear systems that can start lean, then scale into stronger platforms as business needs expand.",
-  },
-]
-
-export default function Page() {
+export default function HomePage() {
   return (
-    <main id="top" className="relative min-h-screen overflow-hidden">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(53,161,255,0.18),_transparent_28%),radial-gradient(circle_at_80%_20%,_rgba(68,232,196,0.16),_transparent_24%),linear-gradient(180deg,_rgba(10,18,33,1)_0%,_rgba(7,12,23,1)_45%,_rgba(244,247,251,1)_45%,_rgba(244,247,251,1)_100%)]" />
-      <div className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-white/[0.08] to-transparent" />
-
-      <section className="mx-auto flex w-full max-w-7xl flex-col px-6 pt-6 pb-20 lg:px-10">
-        <header className="mb-16 flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-3 backdrop-blur md:px-6">
-          <Link
-            href="/"
-            className="flex items-center rounded-full px-2 py-1 transition hover:bg-white/5"
-          >
-            <Image
-              src="/mearsc-yatay-removebg.png"
-              alt="Merasc Technologies logo"
-              width={440}
-              height={110}
-              priority
-              className="h-9 w-auto md:h-10"
-            />
-          </Link>
-          <nav className="hidden items-center gap-6 text-sm text-white/70 md:flex">
-            <a href="#focus" className="transition hover:text-white">
-              Focus
-            </a>
-            <a href="#products" className="transition hover:text-white">
-              Products
-            </a>
-            <a href="#process" className="transition hover:text-white">
-              Approach
-            </a>
-            <Link href="/about" className="transition hover:text-white">
-              About
-            </Link>
-            <Link href="/contact" className="transition hover:text-white">
-              Contact Page
-            </Link>
-            <a href="#contact" className="transition hover:text-white">
-              Contact
-            </a>
-          </nav>
-        </header>
-
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-300/10 px-3 py-1 text-xs font-medium tracking-[0.2em] text-cyan-100 uppercase">
-              <Sparkles className="size-3" />
-              Software for modern business operations
-            </div>
-            <h1 className="mt-6 max-w-4xl font-heading text-5xl font-semibold tracking-tight text-white md:text-7xl">
-              Building practical digital products for commerce, SaaS, AI, and
-              connected systems.
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/[0.72] md:text-lg">
-              Merasc Technologies develops software products and digital tools
-              for online businesses. We focus on e-commerce infrastructure, SaaS
-              applications, AI-powered workflows, and hardware-aware software
-              that helps teams operate with more clarity and less manual
-              overhead.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="h-11 rounded-full bg-white px-5 text-sm font-semibold text-slate-950 hover:bg-cyan-50"
-              >
-                <a href="#contact">
-                  Start the conversation
-                  <ArrowRight className="size-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-11 rounded-full border-white/20 bg-white/5 px-5 text-sm text-white hover:bg-white/10 hover:text-white"
-              >
-                <a href="#focus">
-                  Explore our focus
-                  <ChevronRight className="size-4" />
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="rounded-[2rem] border border-white/10 bg-white/[0.08] p-5 shadow-2xl shadow-cyan-950/30 backdrop-blur">
-              <div className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/75">
-                <div className="relative aspect-[4/5] bg-[radial-gradient(circle_at_20%_20%,_rgba(103,232,249,0.25),_transparent_24%),radial-gradient(circle_at_80%_30%,_rgba(59,130,246,0.26),_transparent_22%),linear-gradient(180deg,_rgba(2,6,23,1)_0%,_rgba(12,25,49,1)_100%)]">
-                  <Image
-                    src="/merasc-hero.jpg"
-                    alt="Merasc Technologies hero visual"
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(min-width: 1024px) 40vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.04)_0%,rgba(2,6,23,0.28)_100%)]" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="focus"
-        className="mx-auto grid w-full max-w-7xl gap-6 px-6 py-10 lg:px-10"
-      >
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold tracking-[0.22em] text-sky-700 uppercase">
-            Focus Areas
-          </p>
-          <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-white md:text-5xl">
-            A technology company positioned at the intersection of digital
-            commerce and operational efficiency.
-          </h2>
-        </div>
-
-        <div className="mb-20 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {focusAreas.map((item) => {
-            const Icon = item.icon
-
-            return (
-              <article
-                key={item.title}
-                className="rounded-[1.75rem] border border-slate-200/70 bg-white p-6 shadow-[0_24px_70px_-40px_rgba(15,23,42,0.45)]"
-              >
-                <div className="flex size-12 items-center justify-center rounded-2xl bg-slate-950 text-cyan-200">
-                  <Icon className="size-5" />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold text-slate-950">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {item.description}
-                </p>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      <section
-        id="products"
-        className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-10"
-      >
-        <div className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white md:p-10">
-          <p className="text-sm font-semibold tracking-[0.22em] text-cyan-200 uppercase">
-            What We Build
-          </p>
-          <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight md:text-5xl">
-            Products that remove friction from online business.
-          </h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-white/70 md:text-base">
-            Our product direction centers on software that supports customer
-            communication, appointments, sales processes, and the day-to-day
-            systems behind online operations.
-          </p>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {productCapabilities.map((item) => {
-            const Icon = item.icon
-
-            return (
-              <div
-                key={item.title}
-                className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(15,23,42,0.4)] transition-transform duration-300 hover:-translate-y-1"
-              >
-                <div className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-slate-950 text-cyan-200">
-                  <Icon className="size-5" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-950">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {item.description}
-                </p>
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      <section
-        id="process"
-        className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-10"
-      >
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+    <main id="top" className="bg-[#F8F9FA]">
+      {/* Hero */}
+      <section className="border-b border-slate-200/80 bg-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-8 lg:py-24">
           <div>
-            <p className="text-sm font-semibold tracking-[0.22em] text-sky-700 uppercase">
-              Approach
+            <p className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
+              <span className="size-1.5 rounded-full bg-[#1E40AF]" />
+              Registered in Estonia · Registry code {COMPANY_INFO.registryCode}
             </p>
-            <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-slate-950 md:text-5xl">
-              We prefer useful systems over noisy software.
-            </h2>
-          </div>
-          <div className="grid gap-4">
-            {operatingPrinciples.map((item, index) => (
-              <div
-                key={item.title}
-                className="flex gap-4 rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_24px_60px_-45px_rgba(15,23,42,0.45)]"
+            <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+              European direct-to-consumer retail, backed by applied AI
+              engineering.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Merasc Technologies OÜ operates six niche online stores across the
+              Netherlands, Belgium, Finland, and the United States—while
+              building internal commerce automation, machine learning
+              experiments, and connected software in our engineering lab.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#commerce"
+                className="inline-flex h-11 items-center justify-center rounded-lg bg-slate-900 px-5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF]"
               >
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white">
-                  0{index + 1}
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-slate-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
+                Explore our stores
+              </a>
+              <a
+                href="#ai-lab"
+                className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-medium text-slate-800 transition-colors hover:border-slate-900 hover:text-slate-950"
+              >
+                View AI Lab
+              </a>
+            </div>
+          </div>
+
+          {/* Corporate Identity Dossier Card */}
+          <aside className="rounded-2xl border border-slate-200 bg-[#F8F9FA] p-6 sm:p-7">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div>
+                <p className="text-xs font-medium text-slate-500">
+                  Corporate profile
+                </p>
+                <p className="mt-0.5 font-heading text-lg font-semibold text-slate-950">
+                  {COMPANY_INFO.legalName}
+                </p>
               </div>
-            ))}
+              <div className="flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800">
+                <Building2 className="size-4" />
+              </div>
+            </div>
+
+            <dl className="mt-5 space-y-3.5 text-sm">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-slate-500">Jurisdiction</dt>
+                <dd className="font-medium text-slate-900">
+                  {COMPANY_INFO.jurisdiction}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-slate-500">Registry code</dt>
+                <dd className="font-mono text-xs font-medium text-slate-900">
+                  {COMPANY_INFO.registryCode}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-slate-500">Retail portfolio</dt>
+                <dd className="font-medium text-slate-900">
+                  {STORE_BRANDS.length} active storefronts
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-slate-500">Active markets</dt>
+                <dd className="font-medium text-slate-900">
+                  NL, BE, FI, US
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-slate-500">Primary contact</dt>
+                <dd>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="font-medium text-[#1E40AF] hover:underline"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 rounded-xl border border-slate-200/90 bg-white p-4">
+              <p className="text-xs font-medium text-slate-500">
+                Registered office
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                {COMPANY_INFO.address}
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* E-Commerce Brands Slider */}
+      <section
+        id="commerce"
+        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20 lg:px-8"
+      >
+        <StorePortfolioSlider />
+      </section>
+
+      {/* Operating Standards Strip */}
+      <section className="border-y border-slate-200/80 bg-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-14 md:grid-cols-3 lg:px-8">
+          <div className="flex gap-4">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
+              <PackageCheck className="size-5" />
+            </div>
+            <div>
+              <h3 className="font-heading text-base font-semibold text-slate-950">
+                EU-based fulfillment
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                European orders dispatch from regional warehousing partners with
+                tracked parcel delivery via DHL, DPD, and PostNL.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
+              <ShieldCheck className="size-5" />
+            </div>
+            <div>
+              <h3 className="font-heading text-base font-semibold text-slate-950">
+                Transparent consumer policies
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Every storefront publishes clear pricing in local currency,
+                30-day return windows, and dedicated email customer support.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
+              <Cpu className="size-5" />
+            </div>
+            <div>
+              <h3 className="font-heading text-base font-semibold text-slate-950">
+                Software-assisted operations
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                Catalog quality, structured product feeds, and store reliability
+                are maintained through custom internal tooling.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* AI & Engineering Lab */}
       <section
-        id="contact"
-        className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-10"
+        id="ai-lab"
+        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20 lg:px-8"
       >
-        <div className="rounded-[2rem] border border-slate-200 bg-[linear-gradient(135deg,_#0f172a_0%,_#082f49_55%,_#164e63_100%)] p-8 text-white shadow-[0_30px_80px_-35px_rgba(8,47,73,0.6)] md:p-10">
-          <p className="text-sm font-semibold tracking-[0.22em] text-cyan-100 uppercase">
-            Next Step
-          </p>
-          <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="font-heading text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              Artificial Intelligence &amp; Engineering Lab
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Alongside our retail brands, we develop applied AI workflows,
+              machine learning code experiments, and software prototypes.
+              Open-source repositories and technical notes will be published
+              here as projects reach public release.
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-slate-600">
+            <TerminalSquare className="size-3.5 text-[#1E40AF]" />
+            Public releases coming soon
+          </span>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {LAB_PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-slate-500">
+                    {project.area}
+                  </span>
+                  <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
+                    {project.status}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight text-slate-950">
+                  {project.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  {project.summary}
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-slate-100 pt-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between text-xs">
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#1E40AF] hover:text-slate-950"
+                    >
+                      <Code2 className="size-3.5" />
+                      View code
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-slate-400">
+                      <Code2 className="size-3.5" />
+                      Repository &amp; writeup pending release
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Band */}
+      <section className="mx-auto w-full max-w-6xl px-6 pb-20 lg:px-8">
+        <div className="rounded-2xl border border-slate-900 bg-slate-900 px-7 py-10 text-white sm:px-10 sm:py-12">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <h2 className="font-heading text-3xl font-semibold tracking-tight md:text-5xl">
-                This page is ready as a base. Brand assets and visuals can be
-                layered in next.
+              <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
+                Partner, supplier, or compliance inquiries
               </h2>
-              <p className="mt-4 text-sm leading-7 text-white/[0.75] md:text-base">
-                You can now replace placeholder copy blocks with final messaging
-                and add logo, team photos, product screenshots, partner logos,
-                or hardware visuals depending on what you want the first version
-                to emphasize.
-              </p>
-              <p className="mt-4 text-sm font-medium text-cyan-100">
-                Contact: merasclabs.support@gmail.com
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                For wholesale partnerships, European payment and logistics
+                coordination, or engineering inquiries regarding{" "}
+                {COMPANY_INFO.legalName}, reach our team directly by email.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="h-11 rounded-full bg-white px-5 text-sm font-semibold text-slate-950 hover:bg-cyan-50"
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${COMPANY_INFO.email}`}
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-100"
               >
-                <a href="mailto:merasclabs.support@gmail.com">
-                  Contact Merasc
-                  <ArrowRight className="size-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-11 rounded-full border-white/20 bg-white/10 px-5 text-sm text-white hover:bg-white/15 hover:text-white"
+                <Mail className="size-4" />
+                {COMPANY_INFO.email}
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex h-11 items-center rounded-lg border border-white/20 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
-                <a href="#top">Back to top</a>
-              </Button>
+                All store contacts
+              </Link>
             </div>
           </div>
         </div>

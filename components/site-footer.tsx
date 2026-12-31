@@ -1,67 +1,123 @@
 import Link from "next/link"
 import Image from "next/image"
 
+import { COMPANY_INFO, STORE_BRANDS } from "@/lib/portfolio"
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-10 lg:px-10">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-md">
-            <div className="flex items-center gap-4">
+      <div className="mx-auto w-full max-w-6xl px-6 py-12 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_0.9fr_0.9fr]">
+          <div>
+            <div className="flex items-center gap-3">
               <Image
                 src="/merasc-kare-siyah-removebg.png"
-                alt="Merasc Technologies square logo"
-                width={96}
-                height={96}
-                className="size-14 object-contain"
+                alt="Merasc Technologies logo"
+                width={40}
+                height={40}
+                className="size-9 object-contain"
               />
-              <p className="font-heading text-lg font-semibold text-slate-950">
-                Merasc Technologies
-              </p>
+              <div>
+                <p className="font-heading text-base font-semibold text-slate-950">
+                  {COMPANY_INFO.legalName}
+                </p>
+                <p className="font-mono text-xs text-slate-500">
+                  Registry code {COMPANY_INFO.registryCode}
+                </p>
+              </div>
             </div>
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              Software products and digital tools for e-commerce, SaaS, AI, and
-              connected business operations.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+              European direct-to-consumer e-commerce operator and applied AI
+              software studio registered in Estonia.
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              {COMPANY_INFO.address}
             </p>
           </div>
 
-          <div className="grid gap-6 text-sm text-slate-600 sm:grid-cols-2">
-            <div>
-              <p className="font-semibold text-slate-950">Navigation</p>
-              <div className="mt-3 flex flex-col gap-2">
-                <Link href="/" className="transition hover:text-slate-950">
+          <div>
+            <p className="text-xs font-semibold text-slate-950">
+              Online Stores
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              {STORE_BRANDS.map((store) => (
+                <li key={store.id}>
+                  <a
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-slate-950"
+                  >
+                    {store.name}{" "}
+                    <span className="font-mono text-xs text-slate-400">
+                      ({store.domain})
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold text-slate-950">Company</p>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <li>
+                <Link href="/" className="transition-colors hover:text-slate-950">
                   Home
                 </Link>
-                <Link href="/about" className="transition hover:text-slate-950">
+              </li>
+              <li>
+                <Link
+                  href="/#commerce"
+                  className="transition-colors hover:text-slate-950"
+                >
+                  E-Commerce Brands
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#ai-lab"
+                  className="transition-colors hover:text-slate-950"
+                >
+                  AI &amp; Engineering Lab
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about"
+                  className="transition-colors hover:text-slate-950"
+                >
                   About
                 </Link>
+              </li>
+              <li>
                 <Link
                   href="/contact"
-                  className="transition hover:text-slate-950"
+                  className="transition-colors hover:text-slate-950"
                 >
                   Contact
                 </Link>
-              </div>
-            </div>
-
-            <div>
-              <p className="font-semibold text-slate-950">Contact</p>
-              <div className="mt-3 flex flex-col gap-2">
+              </li>
+              <li className="pt-1">
                 <a
-                  href="mailto:merasclabs.support@gmail.com"
-                  className="transition hover:text-slate-950"
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="font-medium text-slate-900 transition-colors hover:text-[#1E40AF]"
                 >
-                  merasclabs.support@gmail.com
+                  {COMPANY_INFO.email}
                 </a>
-                <p>Merasc Technologies OÜ</p>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Merasc Technologies. All rights reserved.</p>
-          <p>Built for modern commerce and operational software.</p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights
+            reserved.
+          </p>
+          <p>
+            Estonian Commercial Register {COMPANY_INFO.registryCode}
+          </p>
         </div>
       </div>
     </footer>

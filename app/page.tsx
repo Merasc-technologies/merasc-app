@@ -1,7 +1,7 @@
+import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowUpRight,
-  Building2,
   Code2,
   Cpu,
   Mail,
@@ -15,22 +15,18 @@ import { COMPANY_INFO, LAB_PROJECTS, STORE_BRANDS } from "@/lib/portfolio"
 
 export default function HomePage() {
   return (
-    <main id="top" className="bg-[#F8F9FA]">
+    <main id="top" className="overflow-x-clip bg-[#F8F9FA]">
       {/* Hero */}
-      <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-8 lg:py-24">
+      <section className="border-b border-slate-200/80 bg-[linear-gradient(180deg,#FFFFFF_0%,#F6F8FB_100%)]">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-14 sm:py-18 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-12 lg:px-8 lg:py-22">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
-              <span className="size-1.5 rounded-full bg-[#1E40AF]" />
-              Registered in Estonia · Registry code {COMPANY_INFO.registryCode}
-            </p>
-            <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+            <h1 className="font-heading text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
               European direct-to-consumer retail, backed by applied AI
               engineering.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Merasc Technologies OÜ operates six niche online stores across the
-              Netherlands, Belgium, Finland, and the United States—while
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Merasc Technologies operates six specialized online stores across
+              the Netherlands, Belgium, Finland, and the United States—while
               building internal commerce automation, machine learning
               experiments, and connected software in our engineering lab.
             </p>
@@ -49,78 +45,49 @@ export default function HomePage() {
                 View AI Lab
               </a>
             </div>
+
+            <div className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-slate-200/80 pt-6">
+              <div>
+                <p className="font-heading text-2xl font-semibold tracking-tight text-slate-950">
+                  {STORE_BRANDS.length}
+                </p>
+                <p className="mt-0.5 text-xs text-slate-500">Online brands</p>
+              </div>
+              <div>
+                <p className="font-heading text-2xl font-semibold tracking-tight text-slate-950">
+                  4
+                </p>
+                <p className="mt-0.5 text-xs text-slate-500">Active markets</p>
+              </div>
+              <div>
+                <p className="font-heading text-2xl font-semibold tracking-tight text-slate-950">
+                  4.5k+
+                </p>
+                <p className="mt-0.5 text-xs text-slate-500">Curated SKUs</p>
+              </div>
+            </div>
           </div>
 
-          {/* Corporate Identity Dossier Card */}
-          <aside className="rounded-2xl border border-slate-200 bg-[#F8F9FA] p-6 sm:p-7">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-              <div>
-                <p className="text-xs font-medium text-slate-500">
-                  Corporate profile
-                </p>
-                <p className="mt-0.5 font-heading text-lg font-semibold text-slate-950">
-                  {COMPANY_INFO.legalName}
-                </p>
-              </div>
-              <div className="flex size-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800">
-                <Building2 className="size-4" />
-              </div>
+          {/* Futuristic Architectural AI Sculpture Visual */}
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-[#EEF2F6]">
+              <Image
+                src="/merasc-ai-hero.jpg"
+                alt="Architectural glass and anodized slate prism representing Merasc Technologies commerce and applied AI systems"
+                fill
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover"
+              />
             </div>
-
-            <dl className="mt-5 space-y-3.5 text-sm">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-slate-500">Jurisdiction</dt>
-                <dd className="font-medium text-slate-900">
-                  {COMPANY_INFO.jurisdiction}
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-slate-500">Registry code</dt>
-                <dd className="font-mono text-xs font-medium text-slate-900">
-                  {COMPANY_INFO.registryCode}
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-slate-500">Retail portfolio</dt>
-                <dd className="font-medium text-slate-900">
-                  {STORE_BRANDS.length} active storefronts
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-slate-500">Active markets</dt>
-                <dd className="font-medium text-slate-900">
-                  NL, BE, FI, US
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-slate-500">Primary contact</dt>
-                <dd>
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    className="font-medium text-[#1E40AF] hover:underline"
-                  >
-                    {COMPANY_INFO.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-6 rounded-xl border border-slate-200/90 bg-white p-4">
-              <p className="text-xs font-medium text-slate-500">
-                Registered office
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-700">
-                {COMPANY_INFO.address}
-              </p>
-            </div>
-          </aside>
+          </div>
         </div>
       </section>
 
       {/* E-Commerce Brands Slider */}
       <section
         id="commerce"
-        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20 lg:px-8"
+        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16 sm:py-20 lg:px-8"
       >
         <StorePortfolioSlider />
       </section>
@@ -178,7 +145,7 @@ export default function HomePage() {
       {/* AI & Engineering Lab */}
       <section
         id="ai-lab"
-        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-20 lg:px-8"
+        className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16 sm:py-20 lg:px-8"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -260,8 +227,8 @@ export default function HomePage() {
       </section>
 
       {/* Contact Band */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-20 lg:px-8">
-        <div className="rounded-2xl border border-slate-900 bg-slate-900 px-7 py-10 text-white sm:px-10 sm:py-12">
+      <section className="mx-auto w-full max-w-6xl px-6 pb-16 sm:pb-20 lg:px-8">
+        <div className="rounded-2xl border border-slate-900 bg-slate-900 px-6 py-9 text-white sm:px-10 sm:py-12">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
